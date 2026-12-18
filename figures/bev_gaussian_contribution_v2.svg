@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1060" viewBox="0 0 1560 1060" role="img" aria-labelledby="title desc"><title id="title">从高度校正到高斯贡献监督</title><desc id="desc">三视角输入经过高度选择、风险感知体素高斯生成、深度排序渲染及双分支融合。训练时复用合成权重，监督正确表面的贡献。下方的屋檐和道路为数值示意。</desc>
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#275b87" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="warm" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#ad451d" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="off" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#655390" d="M0 0L10 5L0 10Z"/></marker>
+</defs><g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1560" height="1060" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<g id="heading">
+<rect x="48" y="35" width="8" height="41" rx="4" fill="#ad451d" stroke="none" stroke-width="2" />
+<text font-size="38" font-weight="700" x="73" y="69" text-anchor="start" fill="#132e46" >面向 BEV 合成的高度校正与高斯贡献监督</text>
+<rect x="1002" y="49" width="15" height="15" rx="4" fill="#275b87" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1028" y="65" text-anchor="start" fill="#445f73" >原有流程</text>
+<rect x="1170" y="49" width="15" height="15" rx="4" fill="#ad451d" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1196" y="65" text-anchor="start" fill="#445f73" >拟改进</text>
+<rect x="1314" y="49" width="15" height="15" rx="4" fill="#655390" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1340" y="65" text-anchor="start" fill="#445f73" >仅训练使用</text>
+</g>
+<g id="forward">
+<rect x="48" y="109" width="33" height="33" rx="7" fill="#132e46" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="700" x="64.5" y="134" text-anchor="middle" fill="#ffffff" >A</text>
+<text font-size="27" font-weight="700" x="96" y="135" text-anchor="start" fill="#132e46" >一次前馈合成 BEV</text>
+<path d="M375 125H1512" stroke="#d5e0e6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M148 229V189Q148 179 158 179H1390Q1400 179 1400 189V225" stroke="#275b87" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+<rect x="577" y="160" width="406" height="39" rx="1" fill="#ffffff" stroke="none" stroke-width="2" />
+<text font-size="22" font-weight="600" x="780" y="187" text-anchor="middle" fill="#275b87" >原有曲面投影分支</text>
+<rect x="48" y="230" width="220" height="152" rx="13" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.9" />
+<text font-size="24" font-weight="700" x="158" y="275" text-anchor="middle" fill="#132e46" >三视角航片</text>
+<text font-size="21" font-weight="400" x="158" y="319" text-anchor="middle" fill="#445f73" >影像与相机参数</text>
+<text font-size="21" font-weight="400" x="158" y="353" text-anchor="middle" fill="#445f73" >双尺度深度 + DAV2</text>
+<rect x="309" y="230" width="246" height="152" rx="13" fill="#fff9f3" stroke="#e6a377" stroke-width="1.9" />
+<text font-size="24" font-weight="700" x="432" y="275" text-anchor="middle" fill="#ad451d" >候选高度选择</text>
+<text font-size="21" font-weight="400" x="432" y="319" text-anchor="middle" fill="#445f73" >49 层搜索与像对匹配</text>
+<text font-size="21" font-weight="400" x="432" y="353" text-anchor="middle" fill="#445f73" >输出高度 H* 和风险</text>
+<rect x="596" y="230" width="320" height="152" rx="13" fill="#fff1e6" stroke="#e6a377" stroke-width="2.8" />
+<text font-size="24" font-weight="700" x="756" y="275" text-anchor="middle" fill="#ad451d" >风险引导的高斯构建</text>
+<text font-size="21" font-weight="400" x="756" y="319" text-anchor="middle" fill="#445f73" >按体素聚合风险与外观</text>
+<text font-size="21" font-weight="400" x="756" y="353" text-anchor="middle" fill="#445f73" >预测位置、尺度和不透明度</text>
+<rect x="957" y="230" width="276" height="152" rx="13" fill="#fff1e6" stroke="#e6a377" stroke-width="2.8" />
+<text font-size="24" font-weight="700" x="1095" y="275" text-anchor="middle" fill="#ad451d" >3DGS 深度排序渲染</text>
+<text font-size="21" font-weight="400" x="1095" y="319" text-anchor="middle" fill="#445f73" >按深度顺序合成颜色</text>
+<text font-size="21" font-weight="400" x="1095" y="353" text-anchor="middle" fill="#445f73" >保留各高斯的贡献权重</text>
+<rect x="1274" y="230" width="238" height="152" rx="13" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.9" />
+<text font-size="24" font-weight="700" x="1393" y="275" text-anchor="middle" fill="#132e46" >双分支融合</text>
+<text font-size="21" font-weight="400" x="1393" y="319" text-anchor="middle" fill="#445f73" >高斯图与曲面图</text>
+<text font-size="21" font-weight="400" x="1393" y="353" text-anchor="middle" fill="#445f73" >输出 BEV 影像</text>
+<path d="M272 306L304 306" stroke="#275b87" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+<path d="M559 306L591 306" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<path d="M920 306L952 306" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<path d="M1237 306L1269 306" stroke="#275b87" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+</g>
+<g id="training">
+<rect x="48" y="437" width="1464" height="118" rx="13" fill="#f5f2fb" stroke="#b4a9d1" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M1095 388V432" stroke="#655390" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#off)" stroke-dasharray="6 6"/>
+<path d="M752 433V389" stroke="#655390" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#off)" stroke-dasharray="6 6"/>
+<text font-size="19" font-weight="600" x="771" y="417" text-anchor="start" fill="#655390" >更新高斯预测头</text>
+<text font-size="19" font-weight="600" x="1112" y="417" text-anchor="start" fill="#655390" >复用合成权重</text>
+<text font-size="24" font-weight="700" x="76" y="485" text-anchor="start" fill="#655390" >训练区参考数据</text>
+<text font-size="21" font-weight="400" x="76" y="525" text-anchor="start" fill="#445f73" >BEV 真值图与 EXR 高度</text>
+<path d="M365 496H424" stroke="#655390" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#off)" />
+<text font-size="24" font-weight="700" x="453" y="485" text-anchor="start" fill="#655390" >联合监督</text>
+<text font-size="21" font-weight="400" x="453" y="525" text-anchor="start" fill="#445f73" >原有 RGB 损失 + 表面贡献损失</text>
+<path d="M824 460V533" stroke="#b4a9d1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<text font-size="24" font-weight="700" x="860" y="485" text-anchor="start" fill="#655390" >按像素判断哪个高斯该贡献颜色</text>
+<text font-size="21" font-weight="400" x="860" y="525" text-anchor="start" fill="#445f73" >只在参考高度有效且有对应表面高斯的像素上增加约束。</text>
+</g>
+<rect x="48" y="595" width="33" height="33" rx="7" fill="#132e46" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="700" x="64.5" y="620" text-anchor="middle" fill="#ffffff" >B</text>
+<text font-size="27" font-weight="700" x="96" y="621" text-anchor="start" fill="#132e46" >屋檐边界示例</text>
+<path d="M308 611H1512" stroke="#d5e0e6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="1040" y="594" width="485" height="35" rx="1" fill="#ffffff" stroke="none" stroke-width="2" />
+<text font-size="20" font-weight="400" x="1496" y="619" text-anchor="end" fill="#445f73" >侧视剖面与贡献比例均为示意，非实验结果</text>
+<rect x="48" y="656" width="716" height="360" rx="14" fill="#fbfcfe" stroke="#d6e2ea" stroke-width="1.9" />
+<text font-size="25" font-weight="700" x="74" y="701" text-anchor="start" fill="#ad451d" >错误覆盖　屋顶高斯越过屋檐</text>
+<path d="M74 722H735" stroke="#d9e4ec" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="83" y="827" width="202" height="126" rx="0" fill="#dce6ef" stroke="none" stroke-width="2" />
+<path d="M83 827H285V953H458" stroke="#132e46" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M83 953H285" stroke="#abc1d4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="105" y="868" width="29" height="39" rx="2" fill="#c0d2e1" stroke="none" stroke-width="2" />
+<rect x="156" y="868" width="29" height="39" rx="2" fill="#c0d2e1" stroke="none" stroke-width="2" />
+<rect x="207" y="868" width="29" height="39" rx="2" fill="#c0d2e1" stroke="none" stroke-width="2" />
+<ellipse cx="140" cy="811" rx="46" ry="13" fill="#9ec4e0" fill-opacity=".68" stroke="#275b87" stroke-width="2.2"/>
+<ellipse cx="242" cy="811" rx="106" ry="21" fill="#f7be98" fill-opacity=".68" stroke="#ad451d" stroke-width="2.2"/>
+<ellipse cx="322" cy="942" rx="48" ry="12" fill="#a2ddce" fill-opacity=".68" stroke="#017568" stroke-width="2.2"/>
+<ellipse cx="415" cy="942" rx="40" ry="12" fill="#b5e5db" fill-opacity=".68" stroke="#017568" stroke-width="2.2"/>
+<circle cx="242" cy="811" r="4" fill="#ad451d"/>
+<circle cx="322" cy="942" r="4.2" fill="#017568"/>
+<path d="M322 760V932" stroke="#275b87" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 6"/>
+<text font-size="19" font-weight="600" x="322" y="752" text-anchor="middle" fill="#275b87" >目标像素的下视射线</text>
+<circle cx="322" cy="811" r="5" fill="#ad451d"/>
+<text font-size="20" font-weight="500" x="100" y="984" text-anchor="start" fill="#445f73" >建筑</text>
+<text font-size="20" font-weight="500" x="330" y="984" text-anchor="start" fill="#445f73" >道路</text>
+<path d="M473 751V989" stroke="#d8e2e9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<text font-size="21" font-weight="600" x="498" y="782" text-anchor="start" fill="#132e46" >像素颜色贡献</text>
+<rect x="498" y="806" width="136.79999999999998" height="22" rx="0" fill="#d97742" stroke="none" stroke-width="2" />
+<rect x="634.8" y="806" width="72.96000000000001" height="22" rx="0" fill="#168878" stroke="none" stroke-width="2" />
+<rect x="707.76" y="806" width="18.240000000000002" height="22" rx="0" fill="#b9c8d4" stroke="none" stroke-width="2" />
+<rect x="498" y="855" width="14" height="14" rx="3" fill="#d97742" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="400" x="525" y="870" text-anchor="start" fill="#445f73" >屋顶高斯</text>
+<text font-size="23" font-weight="700" x="726" y="870" text-anchor="end" fill="#ad451d" >60%</text>
+<rect x="498" y="902" width="14" height="14" rx="3" fill="#168878" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="400" x="525" y="917" text-anchor="start" fill="#445f73" >道路高斯</text>
+<text font-size="23" font-weight="700" x="726" y="917" text-anchor="end" fill="#017568" >32%</text>
+<rect x="498" y="949" width="14" height="14" rx="3" fill="#b9c8d4" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="400" x="525" y="964" text-anchor="start" fill="#445f73" >背景补色</text>
+<text font-size="23" font-weight="700" x="726" y="964" text-anchor="end" fill="#445f73" >8%</text>
+<rect x="796" y="656" width="716" height="360" rx="14" fill="#fbfcfe" stroke="#d6e2ea" stroke-width="1.9" />
+<text font-size="25" font-weight="700" x="822" y="701" text-anchor="start" fill="#017568" >期望效果　道路高斯主导该像素</text>
+<path d="M822 722H1483" stroke="#d9e4ec" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="831" y="827" width="202" height="126" rx="0" fill="#dce6ef" stroke="none" stroke-width="2" />
+<path d="M831 827H1033V953H1206" stroke="#132e46" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M831 953H1033" stroke="#abc1d4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="853" y="868" width="29" height="39" rx="2" fill="#c0d2e1" stroke="none" stroke-width="2" />
+<rect x="904" y="868" width="29" height="39" rx="2" fill="#c0d2e1" stroke="none" stroke-width="2" />
+<rect x="955" y="868" width="29" height="39" rx="2" fill="#c0d2e1" stroke="none" stroke-width="2" />
+<ellipse cx="888" cy="811" rx="46" ry="13" fill="#9ec4e0" fill-opacity=".68" stroke="#275b87" stroke-width="2.2"/>
+<ellipse cx="990" cy="811" rx="84" ry="11" fill="#ffe4c8" fill-opacity=".68" stroke="#d87844" stroke-width="2.2"/>
+<ellipse cx="1070" cy="942" rx="48" ry="12" fill="#a2ddce" fill-opacity=".68" stroke="#017568" stroke-width="2.2"/>
+<ellipse cx="1163" cy="942" rx="40" ry="12" fill="#b5e5db" fill-opacity=".68" stroke="#017568" stroke-width="2.2"/>
+<circle cx="990" cy="811" r="4" fill="#ad451d"/>
+<circle cx="1070" cy="942" r="4.2" fill="#017568"/>
+<path d="M1070 760V932" stroke="#275b87" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 6"/>
+<text font-size="19" font-weight="600" x="1070" y="752" text-anchor="middle" fill="#275b87" >目标像素的下视射线</text>
+<circle cx="1070" cy="811" r="3" fill="#ad451d"/>
+<text font-size="20" font-weight="500" x="848" y="984" text-anchor="start" fill="#445f73" >建筑</text>
+<text font-size="20" font-weight="500" x="1078" y="984" text-anchor="start" fill="#445f73" >道路</text>
+<path d="M1221 751V989" stroke="#d8e2e9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<text font-size="21" font-weight="600" x="1246" y="782" text-anchor="start" fill="#132e46" >像素颜色贡献</text>
+<rect x="1246" y="806" width="22.8" height="22" rx="0" fill="#d97742" stroke="none" stroke-width="2" />
+<rect x="1268.8" y="806" width="164.16" height="22" rx="0" fill="#168878" stroke="none" stroke-width="2" />
+<rect x="1432.96" y="806" width="41.04000000000001" height="22" rx="0" fill="#b9c8d4" stroke="none" stroke-width="2" />
+<rect x="1246" y="855" width="14" height="14" rx="3" fill="#d97742" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="400" x="1273" y="870" text-anchor="start" fill="#445f73" >屋顶高斯</text>
+<text font-size="23" font-weight="700" x="1474" y="870" text-anchor="end" fill="#ad451d" >10%</text>
+<rect x="1246" y="902" width="14" height="14" rx="3" fill="#168878" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="400" x="1273" y="917" text-anchor="start" fill="#445f73" >道路高斯</text>
+<text font-size="23" font-weight="700" x="1474" y="917" text-anchor="end" fill="#017568" >72%</text>
+<rect x="1246" y="949" width="14" height="14" rx="3" fill="#b9c8d4" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="400" x="1273" y="964" text-anchor="start" fill="#445f73" >背景补色</text>
+<text font-size="23" font-weight="700" x="1474" y="964" text-anchor="end" fill="#445f73" >18%</text>
+</g>
+</svg>

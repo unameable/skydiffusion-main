@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1060" viewBox="0 0 1560 1060" role="img" aria-labelledby="title desc"><title id="title">稀疏倾斜航片的 BEV 表面高度校正</title><desc id="desc">上图为单次三视图推理与两分支合成。下图为待验证的校正模块，使用六项特征和一个三分类器，仅在候选可靠且纠正概率足够高时替换原高度。离线标签只来自训练区。</desc>
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#275b87" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="warm" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#ad451d" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="off" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#655390" d="M0 0L10 5L0 10Z"/></marker>
+</defs><g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1560" height="1060" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<g id="heading">
+<rect x="48" y="36" width="8" height="42" rx="4" fill="#ad451d" stroke="none" stroke-width="2" />
+<text font-size="40" font-weight="700" x="73" y="70" text-anchor="start" fill="#132e46" >稀疏倾斜航片的 BEV 表面高度校正</text>
+<rect x="1003" y="51" width="15" height="15" rx="4" fill="#275b87" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1029" y="67" text-anchor="start" fill="#445f73" >已有流程</text>
+<rect x="1175" y="51" width="15" height="15" rx="4" fill="#ad451d" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1201" y="67" text-anchor="start" fill="#445f73" >新增模块</text>
+<rect x="1347" y="51" width="15" height="15" rx="4" fill="#655390" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1373" y="67" text-anchor="start" fill="#445f73" >仅训练使用</text>
+</g>
+<g id="pipeline">
+<rect x="48" y="116" width="33" height="33" rx="7" fill="#132e46" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="700" x="64.5" y="141" text-anchor="middle" fill="#ffffff" >A</text>
+<text font-size="27" font-weight="700" x="96" y="142" text-anchor="start" fill="#132e46" >BEV 合成流程</text>
+<path d="M311 132H1512" stroke="#d5e0e6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="48" y="182" width="222" height="108" rx="12" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.8" />
+<text font-size="25" font-weight="700" x="159" y="226" text-anchor="middle" fill="#132e46" >三张倾斜航片</text>
+<text font-size="21" font-weight="400" x="159" y="263" text-anchor="middle" fill="#445f73" >A、B、C 及相机参数</text>
+<rect x="321" y="182" width="247" height="108" rx="12" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.8" />
+<text font-size="25" font-weight="700" x="444.5" y="226" text-anchor="middle" fill="#132e46" >双尺度深度 + DAV2</text>
+<text font-size="21" font-weight="400" x="444.5" y="263" text-anchor="middle" fill="#445f73" >49 层搜索得到 H₀</text>
+<rect x="619" y="182" width="246" height="108" rx="12" fill="#fff1e6" stroke="#e6a377" stroke-width="2.8" />
+<text font-size="25" font-weight="700" x="742" y="226" text-anchor="middle" fill="#ad451d" >选择性高度校正</text>
+<text font-size="21" font-weight="400" x="742" y="263" text-anchor="middle" fill="#ad451d" >输出表面高度 H*</text>
+<rect x="916" y="182" width="284" height="108" rx="12" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.8" />
+<text font-size="25" font-weight="700" x="1058" y="226" text-anchor="middle" fill="#132e46" >重新取色与体素化</text>
+<text font-size="21" font-weight="400" x="1058" y="263" text-anchor="middle" fill="#445f73" >前馈式 3DGS 渲染</text>
+<rect x="1251" y="182" width="261" height="108" rx="12" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.8" />
+<text font-size="25" font-weight="700" x="1381.5" y="226" text-anchor="middle" fill="#132e46" >双分支融合</text>
+<text font-size="21" font-weight="400" x="1381.5" y="263" text-anchor="middle" fill="#445f73" >输出 BEV 鸟瞰影像</text>
+<path d="M274 236L315 236" stroke="#275b87" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+<path d="M572 236L613 236" stroke="#275b87" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+<path d="M869 236L910 236" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<path d="M1204 236L1245 236" stroke="#275b87" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+<path d="M120 291V357Q120 369 132 369H1369Q1381 369 1381 357V295" stroke="#275b87" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+<path d="M205 291V311Q205 323 217 323H730Q742 323 742 311V295" stroke="#ad451d" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<rect x="357" y="302" width="234" height="41" rx="2" fill="#ffffff" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="474" y="330" text-anchor="middle" fill="#ad451d" >原图及相机参数</text>
+<rect x="645" y="346" width="250" height="45" rx="2" fill="#ffffff" stroke="none" stroke-width="2" />
+<text font-size="22" font-weight="600" x="770" y="377" text-anchor="middle" fill="#275b87" >原有曲面投影分支</text>
+</g>
+<g id="detail">
+<rect x="48" y="409" width="33" height="33" rx="7" fill="#132e46" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="700" x="64.5" y="434" text-anchor="middle" fill="#ffffff" >B</text>
+<text font-size="27" font-weight="700" x="96" y="435" text-anchor="start" fill="#132e46" >选择性高度校正模块</text>
+<path d="M395 425H1512" stroke="#d5e0e6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<g id="baseline-height">
+<rect x="48" y="474" width="341" height="151" rx="13" fill="#eaf3fb" stroke="#aac6dd" stroke-width="2" />
+<text font-size="26" font-weight="700" x="72" y="513" text-anchor="start" fill="#132e46" >原高度 H₀</text>
+<text font-size="22" font-weight="400" x="72" y="557" text-anchor="start" fill="#445f73" >三张图联合估高</text>
+<text font-size="22" font-weight="400" x="72" y="594" text-anchor="start" fill="#445f73" >保留 49 层概率分布</text>
+<rect x="273" y="513" width="7" height="9" rx="2" fill="#8cb5d4" stroke="none" stroke-width="2" />
+<rect x="283" y="507" width="7" height="15" rx="2" fill="#8cb5d4" stroke="none" stroke-width="2" />
+<rect x="293" y="492" width="7" height="30" rx="2" fill="#8cb5d4" stroke="none" stroke-width="2" />
+<rect x="303" y="480" width="7" height="42" rx="2" fill="#275b87" stroke="none" stroke-width="2" />
+<rect x="313" y="498" width="7" height="24" rx="2" fill="#8cb5d4" stroke="none" stroke-width="2" />
+<rect x="323" y="508" width="7" height="14" rx="2" fill="#8cb5d4" stroke="none" stroke-width="2" />
+<rect x="333" y="514" width="7" height="8" rx="2" fill="#8cb5d4" stroke="none" stroke-width="2" />
+<rect x="343" y="511" width="7" height="11" rx="2" fill="#8cb5d4" stroke="none" stroke-width="2" />
+<rect x="353" y="509" width="7" height="13" rx="2" fill="#8cb5d4" stroke="none" stroke-width="2" />
+<path d="M269 526H365" stroke="#275b87" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+</g>
+<g id="appearance-alternative">
+<rect x="48" y="674" width="341" height="174" rx="13" fill="#fff1e6" stroke="#e6a377" stroke-width="2" />
+<text font-size="26" font-weight="700" x="72" y="715" text-anchor="start" fill="#ad451d" >替代高度 H₁</text>
+<path d="M269 725H365" stroke="#ad451d" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M271 718L287 712L298 715L314 685L327 713L339 709L360 718" stroke="#ad451d" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<circle cx="314" cy="685" r="4.5" fill="#ad451d"/>
+<text font-size="22" font-weight="400" x="72" y="755" text-anchor="start" fill="#445f73" >AB、AC、BC 分别匹配</text>
+<text font-size="22" font-weight="400" x="72" y="789" text-anchor="start" fill="#445f73" >逐层计算局部 ZNCC</text>
+<text font-size="22" font-weight="400" x="72" y="823" text-anchor="start" fill="#445f73" >选峰间差最大的有效像对</text>
+</g>
+<g id="signals">
+<rect x="453" y="474" width="310" height="374" rx="13" fill="#ffffff" stroke="#c5d5df" stroke-width="2" />
+<text font-size="25" font-weight="700" x="479" y="518" text-anchor="start" fill="#132e46" >六项判断依据</text>
+<path d="M478 540H738" stroke="#d4dfe6" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<circle cx="484" cy="573" r="4.5" fill="#275b87"/>
+<text font-size="21" font-weight="400" x="501" y="581" text-anchor="start" fill="#132e46" >原分布最高与次高概率差</text>
+<circle cx="484" cy="615" r="4.5" fill="#275b87"/>
+<text font-size="21" font-weight="400" x="501" y="623" text-anchor="start" fill="#132e46" >移除深度项后的高度变化</text>
+<circle cx="484" cy="679" r="4.5" fill="#ad451d"/>
+<text font-size="21" font-weight="400" x="501" y="687" text-anchor="start" fill="#132e46" >候选处的匹配分数</text>
+<circle cx="484" cy="721" r="4.5" fill="#ad451d"/>
+<text font-size="21" font-weight="400" x="501" y="729" text-anchor="start" fill="#132e46" >匹配主峰与竞争峰之差</text>
+<circle cx="484" cy="763" r="4.5" fill="#ad451d"/>
+<text font-size="21" font-weight="400" x="501" y="771" text-anchor="start" fill="#132e46" >相对原高度的匹配增益</text>
+<circle cx="484" cy="805" r="4.5" fill="#ad451d"/>
+<text font-size="21" font-weight="400" x="501" y="813" text-anchor="start" fill="#132e46" >支持新高度的像对数</text>
+<path d="M478 650H738" stroke="#d4dfe6" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M393 550L448 550" stroke="#275b87" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+<path d="M393 760L448 760" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+</g>
+<g id="decision">
+<path d="M767 661L821 661" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<rect x="827" y="553" width="226" height="216" rx="15" fill="#fff1e6" stroke="#e6a377" stroke-width="2.5" />
+<text font-size="27" font-weight="700" x="940" y="604" text-anchor="middle" fill="#ad451d" >三分类器</text>
+<text font-size="23" font-weight="500" x="940" y="645" text-anchor="middle" fill="#132e46" >1 × 1 卷积</text>
+<text font-size="21" font-weight="400" x="940" y="682" text-anchor="middle" fill="#445f73" >6 通道 → 3 通道</text>
+<path d="M850 703H1030" stroke="#ebbe9f" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<text font-size="21" font-weight="600" x="940" y="743" text-anchor="middle" fill="#ad451d" >Softmax 概率</text>
+<path d="M1057 661H1124" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<path d="M1086 661V535Q1086 525 1096 525H1124" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<path d="M1086 661V787Q1086 797 1096 797H1124" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<circle cx="1086" cy="661" r="4.6" fill="#ad451d"/>
+<rect x="1130" y="474" width="382" height="102" rx="12" fill="#f3f6f8" stroke="#ccd9e1" stroke-width="1.8" />
+<text font-size="25" font-weight="700" x="1150" y="515" text-anchor="start" fill="#132e46" >p₀</text>
+<text font-size="23" font-weight="700" x="1197" y="515" text-anchor="start" fill="#132e46" >不符合共同估错条件</text>
+<text font-size="21" font-weight="500" x="1152" y="552" text-anchor="start" fill="#445f73" >保留原高度 H₀</text>
+<rect x="1130" y="607" width="382" height="108" rx="12" fill="#e5f6f0" stroke="#7cbaaa" stroke-width="2.4" />
+<text font-size="25" font-weight="700" x="1150" y="648" text-anchor="start" fill="#017568" >p₁</text>
+<text font-size="23" font-weight="700" x="1197" y="648" text-anchor="start" fill="#017568" >共同偏差，候选可纠正</text>
+<text font-size="21" font-weight="500" x="1152" y="685" text-anchor="start" fill="#017568" >候选有效且 p₁ 达标才换成 H₁</text>
+<rect x="1130" y="746" width="382" height="102" rx="12" fill="#f3f6f8" stroke="#ccd9e1" stroke-width="1.8" />
+<text font-size="25" font-weight="700" x="1150" y="787" text-anchor="start" fill="#132e46" >p₂</text>
+<text font-size="23" font-weight="700" x="1197" y="787" text-anchor="start" fill="#132e46" >共同偏差，候选无效</text>
+<text font-size="21" font-weight="500" x="1152" y="824" text-anchor="start" fill="#445f73" >证据不足，保留 H₀</text>
+</g>
+<g id="offline-supervision">
+<path d="M940 904V776" stroke="#655390" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#off)" stroke-dasharray="8 7"/>
+<rect x="48" y="903" width="1464" height="114" rx="12" fill="#f5f2fb" stroke="#b4a9d1" stroke-width="2" stroke-dasharray="9 7"/>
+<text font-size="24" font-weight="700" x="73" y="952" text-anchor="start" fill="#655390" >离线标注</text>
+<text font-size="20" font-weight="400" x="73" y="988" text-anchor="start" fill="#655390" >仅用训练区</text>
+<path d="M238 926V995" stroke="#b4a9d1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<text font-size="22" font-weight="500" x="270" y="949" text-anchor="start" fill="#132e46" >重算 AB、AC、BC 和 ABC 高度，结合 EXR 参考高度判断是否共同估错。</text>
+<text font-size="22" font-weight="400" x="270" y="986" text-anchor="start" fill="#445f73" >对共同估错格点，检查 H₁ 能否把误差降到半个高度档距以内，生成三类训练标签。</text>
+</g>
+</g>
+</g></svg>

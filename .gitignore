@@ -2,10 +2,20 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+*.egg-info/
 .vscode/
 .idea/
 .venv/
 venv/
+.cache/
+tmp/
+*.tmp
+*.log
 .DS_Store
 Thumbs.db
 
@@ -13,6 +23,12 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+_netrc
 
 # Downloaded weights and generated runs (keep source/configs/examples)
 clip-vit-large-patch14/
@@ -30,14 +46,46 @@ clip-vit-large-patch14/
 *.pt
 *.safetensors
 *.onnx
+*.pkl
+*.npy
+*.npz
+*.exr
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
 lightning_logs/
-training_runs/
-results/
 wandb/
-.cache/
+events.out.tfevents.*
 condaenv.*.requirements.txt
 
-# Keep dataset layout documentation, exclude downloaded data and manifests
+# The WHU cache builders import this one script from an old run.
+training_runs/
+!/skydiffusion-main/training_runs/
+/skydiffusion-main/training_runs/*
+!/skydiffusion-main/training_runs/bev_shared_height_check_20261212/
+/skydiffusion-main/training_runs/bev_shared_height_check_20261212/*
+!/skydiffusion-main/training_runs/bev_shared_height_check_20261212/recheck.py
+
+# V6.4 imports Python modules under the root results/ tree.
+# Keep only source, split IDs and the checkpoint path/checksum manifest.
+results/
+!/results/
+/results/**
+!/results/gs_*_20261214/
+!/results/gs_*_20261214/**/
+!/results/gs_*_20261214/**/*.py
+!/results/gs_order_learning_20261214/train_ids.json
+!/results/gs_order_learning_20261214/holdout_ids.json
+!/results/gs_pair_rank_20261214/replica/replica2.json
+!/results/gs_pair_rank_20261214/replica/replica_checkpoints.json
+
+# Keep the small WHU split manifests in data_splits/, not local reports.
+/skydiffusion-main/data_splits/**/split_report.json
+
+# Exclude downloaded datasets but keep layout documentation and placeholders.
 /skydiffusion-main/datasets/**
 !/skydiffusion-main/datasets/README.md
 !/skydiffusion-main/datasets/G2A-3/

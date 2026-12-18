@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "split": "train",
+  "samples": [
+    {
+      "sample_id": "area1_3172",
+      "area": "area1",
+      "target": {
+        "id": 3172,
+        "camera_id": 3,
+        "name": "3/001_052.png"
+      },
+      "sources": [
+        {
+          "id": 5356,
+          "camera_id": 4,
+          "name": "4/013_052.png"
+        },
+        {
+          "id": 5408,
+          "camera_id": 4,
+          "name": "4/014_052.png"
+        },
+        {
+          "id": 6281,
+          "camera_id": 5,
+          "name": "5/001_041.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7252747252747253,
+        0.7252747252747253,
+        0.5384615384615384
+      ]
+    },
+    {
+      "sample_id": "area1_3891",
+      "area": "area1",
+      "target": {
+        "id": 3891,
+        "camera_id": 3,
+        "name": "3/015_043.png"
+      },
+      "sources": [
+        {
+          "id": 1707,
+          "camera_id": 2,
+          "name": "2/003_043.png"
+        },
+        {
+          "id": 6074,
+          "camera_id": 4,
+          "name": "4/027_042.png"
+        },
+        {
+          "id": 6128,
+          "camera_id": 4,
+          "name": "4/028_044.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.8351648351648352,
+        0.6373626373626373,
+        0.6593406593406593
+      ]
+    },
+    {
+      "sample_id": "area1_4160",
+      "area": "area1",
+      "target": {
+        "id": 4160,
+        "camera_id": 3,
+        "name": "3/020_052.png"
+      },
+      "sources": [
+        {
+          "id": 1976,
+          "camera_id": 2,
+          "name": "2/008_052.png"
+        },
+        {
+          "id": 1975,
+          "camera_id": 2,
+          "name": "2/008_051.png"
+        },
+        {
+          "id": 7269,
+          "camera_id": 5,
+          "name": "5/020_041.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.8461538461538461,
+        0.7692307692307693,
+        0.46153846153846156
+      ]
+    },
+    {
+      "sample_id": "area1_4680",
+      "area": "area1",
+      "target": {
+        "id": 4680,
+        "camera_id": 3,
+        "name": "3/030_052.png"
+      },
+      "sources": [
+        {
+          "id": 2496,
+          "camera_id": 2,
+          "name": "2/018_052.png"
+        },
+        {
+          "id": 2443,
+          "camera_id": 2,
+          "name": "2/017_051.png"
+        },
+        {
+          "id": 7737,
+          "camera_id": 5,
+          "name": "5/029_041.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7032967032967034,
+        0.6593406593406593,
+        0.46153846153846156
+      ]
+    },
+    {
+      "sample_id": "area4_1830",
+      "area": "area4",
+      "target": {
+        "id": 1830,
+        "camera_id": 3,
+        "name": "3/001_030.png"
+      },
+      "sources": [
+        {
+          "id": 3090,
+          "camera_id": 4,
+          "name": "4/013_030.png"
+        },
+        {
+          "id": 3619,
+          "camera_id": 5,
+          "name": "5/001_019.png"
+        },
+        {
+          "id": 3089,
+          "camera_id": 4,
+          "name": "4/013_029.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.8461538461538461,
+        0.5384615384615384,
+        0.6593406593406593
+      ]
+    },
+    {
+      "sample_id": "area4_2070",
+      "area": "area4",
+      "target": {
+        "id": 2070,
+        "camera_id": 3,
+        "name": "3/009_030.png"
+      },
+      "sources": [
+        {
+          "id": 3330,
+          "camera_id": 4,
+          "name": "4/021_030.png"
+        },
+        {
+          "id": 3859,
+          "camera_id": 5,
+          "name": "5/009_019.png"
+        },
+        {
+          "id": 3359,
+          "camera_id": 4,
+          "name": "4/022_029.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7142857142857143,
+        0.5384615384615384,
+        0.6593406593406593
+      ]
+    },
+    {
+      "sample_id": "area4_2279",
+      "area": "area4",
+      "target": {
+        "id": 2279,
+        "camera_id": 3,
+        "name": "3/016_029.png"
+      },
+      "sources": [
+        {
+          "id": 3538,
+          "camera_id": 4,
+          "name": "4/028_028.png"
+        },
+        {
+          "id": 3540,
+          "camera_id": 4,
+          "name": "4/028_030.png"
+        },
+        {
+          "id": 989,
+          "camera_id": 2,
+          "name": "2/003_029.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7692307692307693,
+        0.7142857142857143,
+        0.7362637362637363
+      ]
+    },
+    {
+      "sample_id": "area4_2700",
+      "area": "area4",
+      "target": {
+        "id": 2700,
+        "camera_id": 3,
+        "name": "3/030_030.png"
+      },
+      "sources": [
+        {
+          "id": 1410,
+          "camera_id": 2,
+          "name": "2/017_030.png"
+        },
+        {
+          "id": 1439,
+          "camera_id": 2,
+          "name": "2/018_029.png"
+        },
+        {
+          "id": 4489,
+          "camera_id": 5,
+          "name": "5/030_019.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7252747252747253,
+        0.6593406593406593,
+        0.46153846153846156
+      ]
+    },
+    {
+      "sample_id": "area5_4265",
+      "area": "area5",
+      "target": {
+        "id": 4265,
+        "camera_id": 3,
+        "name": "3/001_001.png"
+      },
+      "sources": [
+        {
+          "id": 6889,
+          "camera_id": 4,
+          "name": "4/013_001.png"
+        },
+        {
+          "id": 12,
+          "camera_id": 1,
+          "name": "1/001_012.png"
+        },
+        {
+          "id": 6931,
+          "camera_id": 4,
+          "name": "4/014_002.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7032967032967034,
+        0.5384615384615384,
+        0.6483516483516484
+      ]
+    },
+    {
+      "sample_id": "area5_5495",
+      "area": "area5",
+      "target": {
+        "id": 5495,
+        "camera_id": 3,
+        "name": "3/031_001.png"
+      },
+      "sources": [
+        {
+          "id": 2871,
+          "camera_id": 2,
+          "name": "2/019_001.png"
+        },
+        {
+          "id": 8120,
+          "camera_id": 4,
+          "name": "4/043_002.png"
+        },
+        {
+          "id": 1242,
+          "camera_id": 1,
+          "name": "1/031_012.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7252747252747253,
+        0.6593406593406593,
+        0.46153846153846156
+      ]
+    },
+    {
+      "sample_id": "area5_5949",
+      "area": "area5",
+      "target": {
+        "id": 5949,
+        "camera_id": 3,
+        "name": "3/042_004.png"
+      },
+      "sources": [
+        {
+          "id": 3284,
+          "camera_id": 2,
+          "name": "2/029_004.png"
+        },
+        {
+          "id": 3326,
+          "camera_id": 2,
+          "name": "2/030_005.png"
+        },
+        {
+          "id": 1696,
+          "camera_id": 1,
+          "name": "1/042_015.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7362637362637363,
+        0.6593406593406593,
+        0.5384615384615384
+      ]
+    },
+    {
+      "sample_id": "area5_6356",
+      "area": "area5",
+      "target": {
+        "id": 6356,
+        "camera_id": 3,
+        "name": "3/052_001.png"
+      },
+      "sources": [
+        {
+          "id": 3732,
+          "camera_id": 2,
+          "name": "2/040_001.png"
+        },
+        {
+          "id": 2103,
+          "camera_id": 1,
+          "name": "1/052_012.png"
+        },
+        {
+          "id": 3692,
+          "camera_id": 2,
+          "name": "2/039_002.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.8461538461538461,
+        0.5384615384615384,
+        0.6593406593406593
+      ]
+    },
+    {
+      "sample_id": "area6_1953",
+      "area": "area6",
+      "target": {
+        "id": 1953,
+        "camera_id": 3,
+        "name": "3/001_063.png"
+      },
+      "sources": [
+        {
+          "id": 3654,
+          "camera_id": 4,
+          "name": "4/013_063.png"
+        },
+        {
+          "id": 3716,
+          "camera_id": 4,
+          "name": "4/014_062.png"
+        },
+        {
+          "id": 3832,
+          "camera_id": 5,
+          "name": "5/001_052.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7252747252747253,
+        0.6483516483516484,
+        0.5384615384615384
+      ]
+    },
+    {
+      "sample_id": "area6_2196",
+      "area": "area6",
+      "target": {
+        "id": 2196,
+        "camera_id": 3,
+        "name": "3/005_054.png"
+      },
+      "sources": [
+        {
+          "id": 4073,
+          "camera_id": 5,
+          "name": "5/005_041.png"
+        },
+        {
+          "id": 4075,
+          "camera_id": 5,
+          "name": "5/005_043.png"
+        },
+        {
+          "id": 4072,
+          "camera_id": 5,
+          "name": "5/005_040.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.6153846153846154,
+        0.5384615384615384,
+        0.46153846153846156
+      ]
+    },
+    {
+      "sample_id": "area6_2772",
+      "area": "area6",
+      "target": {
+        "id": 2772,
+        "camera_id": 3,
+        "name": "3/014_063.png"
+      },
+      "sources": [
+        {
+          "id": 1008,
+          "camera_id": 2,
+          "name": "2/001_063.png"
+        },
+        {
+          "id": 1070,
+          "camera_id": 2,
+          "name": "2/002_062.png"
+        },
+        {
+          "id": 4651,
+          "camera_id": 5,
+          "name": "5/014_052.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7252747252747253,
+        0.6373626373626373,
+        0.5384615384615384
+      ]
+    },
+    {
+      "sample_id": "area6_2822",
+      "area": "area6",
+      "target": {
+        "id": 2822,
+        "camera_id": 3,
+        "name": "3/015_050.png"
+      },
+      "sources": [
+        {
+          "id": 1058,
+          "camera_id": 2,
+          "name": "2/002_050.png"
+        },
+        {
+          "id": 1120,
+          "camera_id": 2,
+          "name": "2/003_049.png"
+        },
+        {
+          "id": 4701,
+          "camera_id": 5,
+          "name": "5/015_039.png"
+        }
+      ],
+      "target_hw": [
+        384,
+        768
+      ],
+      "source_plane_coverage": [
+        0.7252747252747253,
+        0.6373626373626373,
+        0.5384615384615384
+      ]
+    }
+  ],
+  "partition": {
+    "id": "0cf54873db1392040c0a8a709b776cf4886ee3ff254310ef8d618978e37417b9",
+    "role": "holdout",
+    "gap": 20.0,
+    "parent_sha256": "315d5aa817e253c00f8b857fd1ae0bc310e789944dee7d931409ca7fe1f6f84e",
+    "expected_train_manifest_sha256": "8692f4eab5dbf249e081188fb364282fe0930c76142d7dea546ba0da7b6fcdcc"
+  }
+}

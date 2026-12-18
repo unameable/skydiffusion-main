@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1060" viewBox="0 0 1560 1060" role="img" aria-labelledby="title desc"><title id="title">高斯基元参与的 BEV 几何偏差校正</title><desc id="desc">初始高斯沿下视射线试移，在源图比较原位、暂时移除和候选位置的合成误差。示意分数仅用于解释规则。</desc>
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#275b87" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="warm" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#ad451d" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="off" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#655390" d="M0 0L10 5L0 10Z"/></marker>
+</defs><g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1560" height="1060" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<g id="heading">
+<rect x="48" y="36" width="8" height="41" rx="4" fill="#ad451d" stroke="none" stroke-width="2" />
+<text font-size="40" font-weight="700" x="73" y="69" text-anchor="start" fill="#132e46" >高斯基元参与的 BEV 几何偏差校正</text>
+<rect x="999" y="49" width="15" height="15" rx="4" fill="#275b87" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1025" y="65" text-anchor="start" fill="#445f73" >已有流程</text>
+<rect x="1172" y="49" width="15" height="15" rx="4" fill="#ad451d" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1198" y="65" text-anchor="start" fill="#445f73" >基元复核</text>
+<rect x="1343" y="49" width="15" height="15" rx="4" fill="#017568" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="1369" y="65" text-anchor="start" fill="#445f73" >接受更新</text>
+</g>
+<g id="pipeline">
+<rect x="48" y="113" width="33" height="33" rx="7" fill="#132e46" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="700" x="64.5" y="138" text-anchor="middle" fill="#ffffff" >A</text>
+<text font-size="27" font-weight="700" x="96" y="139" text-anchor="start" fill="#132e46" >先生成高斯，再用源图检验它的位置</text>
+<path d="M581 129H1512" stroke="#d5e0e6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="48" y="173" width="230" height="142" rx="12" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.9" />
+<text font-size="25" font-weight="700" x="163" y="216" text-anchor="middle" fill="#132e46" >三视角几何估计</text>
+<text font-size="21" font-weight="400" x="163" y="257" text-anchor="middle" fill="#445f73" >A、B、C 与相机参数</text>
+<text font-size="21" font-weight="400" x="163" y="289" text-anchor="middle" fill="#445f73" >49 层候选高度</text>
+<rect x="317" y="173" width="236" height="142" rx="12" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.9" />
+<text font-size="25" font-weight="700" x="435" y="216" text-anchor="middle" fill="#132e46" >初始体素高斯</text>
+<text font-size="21" font-weight="400" x="435" y="257" text-anchor="middle" fill="#445f73" >中心、形状、颜色</text>
+<text font-size="21" font-weight="400" x="435" y="289" text-anchor="middle" fill="#445f73" >不透明度</text>
+<rect x="592" y="173" width="242" height="142" rx="12" fill="#fff1e6" stroke="#e6a377" stroke-width="2.6" />
+<text font-size="25" font-weight="700" x="713" y="216" text-anchor="middle" fill="#ad451d" >筛选待检高斯</text>
+<text font-size="21" font-weight="400" x="713" y="257" text-anchor="middle" fill="#445f73" >按 BEV 合成权重</text>
+<text font-size="21" font-weight="400" x="713" y="289" text-anchor="middle" fill="#445f73" >找出贡献最大的基元</text>
+<rect x="873" y="173" width="350" height="142" rx="12" fill="#fff1e6" stroke="#e6a377" stroke-width="2.6" />
+<text font-size="25" font-weight="700" x="1048" y="216" text-anchor="middle" fill="#ad451d" >沿 BEV 射线试移高斯</text>
+<text font-size="21" font-weight="400" x="1048" y="257" text-anchor="middle" fill="#445f73" >在各源图局部重算遮挡与合成</text>
+<text font-size="21" font-weight="400" x="1048" y="289" text-anchor="middle" fill="#445f73" >比较原位、移除和试移三种状态</text>
+<rect x="1262" y="173" width="250" height="142" rx="12" fill="#eaf3fb" stroke="#aac6dd" stroke-width="1.9" />
+<text font-size="25" font-weight="700" x="1387" y="216" text-anchor="middle" fill="#132e46" >更新后的高斯场</text>
+<text font-size="21" font-weight="400" x="1387" y="257" text-anchor="middle" fill="#445f73" >重新排序并渲染</text>
+<text font-size="21" font-weight="400" x="1387" y="289" text-anchor="middle" fill="#445f73" >与曲面分支融合</text>
+<path d="M281 244L312 244" stroke="#275b87" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" />
+<path d="M556 244L587 244" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<path d="M837 244L868 244" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<path d="M1226 244L1257 244" stroke="#ad451d" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<path d="M164 317V346Q164 357 175 357H1036Q1048 357 1048 346V320" stroke="#ad451d" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<rect x="429" y="337" width="359" height="38" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="500" x="608" y="364" text-anchor="middle" fill="#ad451d" >原始航片提供跨视图验证</text>
+</g>
+<g id="ray">
+<rect x="48" y="408" width="33" height="33" rx="7" fill="#132e46" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="700" x="64.5" y="433" text-anchor="middle" fill="#ffffff" >B</text>
+<text font-size="27" font-weight="700" x="96" y="434" text-anchor="start" fill="#132e46" >同一基元的两个位置</text>
+<path d="M385 424H1512" stroke="#d5e0e6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="696" y="402" width="825" height="52" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<rect x="736" y="408" width="33" height="33" rx="7" fill="#132e46" stroke="none" stroke-width="2" />
+<text font-size="21" font-weight="700" x="752.5" y="433" text-anchor="middle" fill="#ffffff" >C</text>
+<text font-size="27" font-weight="700" x="784" y="434" text-anchor="start" fill="#132e46" >同一区域的三种渲染结果</text>
+<path d="M1113 424H1512" stroke="#d5e0e6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="48" y="468" width="648" height="412" rx="14" fill="#fbfcfd" stroke="#d3dfe7" stroke-width="1.7" />
+<g transform="translate(368 540) rotate(0)">
+<rect x="-22" y="-13" width="44" height="26" rx="5" fill="#132e46" stroke="none" stroke-width="2" />
+<path d="M-9 10 L-15 22 L15 22 L9 10 Z" fill="#132e46"/>
+</g>
+<text font-size="21" font-weight="600" x="368" y="513" text-anchor="middle" fill="#132e46" >目标 BEV 相机</text>
+<g transform="translate(144 580) rotate(-42)">
+<rect x="-22" y="-13" width="44" height="26" rx="5" fill="#132e46" stroke="none" stroke-width="2" />
+<path d="M-9 10 L-15 22 L15 22 L9 10 Z" fill="#132e46"/>
+</g>
+<text font-size="21" font-weight="600" x="144" y="553" text-anchor="middle" fill="#132e46" >源图 A</text>
+<g transform="translate(584 580) rotate(42)">
+<rect x="-22" y="-13" width="44" height="26" rx="5" fill="#132e46" stroke="none" stroke-width="2" />
+<path d="M-9 10 L-15 22 L15 22 L9 10 Z" fill="#132e46"/>
+</g>
+<text font-size="21" font-weight="600" x="584" y="553" text-anchor="middle" fill="#132e46" >源图 B</text>
+<path d="M368 564V800" stroke="#275b87" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="6 6"/>
+<path d="M157 595L368 648" stroke="#ad451d" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"  stroke-dasharray="6 6"/>
+<path d="M157 595L368 761" stroke="#017568" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M571 595L368 648" stroke="#ad451d" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"  stroke-dasharray="6 6"/>
+<path d="M571 595L368 761" stroke="#017568" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M93 771H651" stroke="#acbec9" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<ellipse cx="141" cy="764" rx="42" ry="13" fill="#d9e9f6" stroke="#275b87" stroke-width="2.5" transform="rotate(-9 141 764)"/>
+<circle cx="141" cy="764" r="4.4" fill="#275b87"/>
+<ellipse cx="246" cy="764" rx="42" ry="13" fill="#d9e9f6" stroke="#275b87" stroke-width="2.5" transform="rotate(-9 246 764)"/>
+<circle cx="246" cy="764" r="4.4" fill="#275b87"/>
+<ellipse cx="482" cy="764" rx="42" ry="13" fill="#d9e9f6" stroke="#275b87" stroke-width="2.5" transform="rotate(-9 482 764)"/>
+<circle cx="482" cy="764" r="4.4" fill="#275b87"/>
+<ellipse cx="597" cy="764" rx="42" ry="13" fill="#d9e9f6" stroke="#275b87" stroke-width="2.5" transform="rotate(-9 597 764)"/>
+<circle cx="597" cy="764" r="4.4" fill="#275b87"/>
+<ellipse cx="368" cy="648" rx="55" ry="18" fill="#ffd8bf" stroke="#ad451d" stroke-width="2.5" transform="rotate(-9 368 648)"/>
+<circle cx="368" cy="648" r="4.4" fill="#ad451d"/>
+<ellipse cx="368" cy="761" rx="55" ry="18" fill="#b4e7d9" stroke="#017568" stroke-width="2.5" transform="rotate(-9 368 761)"/>
+<circle cx="368" cy="761" r="4.4" fill="#017568"/>
+<text font-size="22" font-weight="700" x="520" y="680" text-anchor="start" fill="#ad451d" >原位  G₀</text>
+<text font-size="22" font-weight="700" x="520" y="735" text-anchor="start" fill="#017568" >试移  G₁</text>
+<path d="M300 667V733" stroke="#ad451d" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)" />
+<text font-size="20" font-weight="600" x="237" y="727" text-anchor="start" fill="#ad451d" >试移</text>
+<text font-size="22" font-weight="500" x="372" y="840" text-anchor="middle" fill="#132e46" >保持形状和不透明度，固定 BEV 投影中心</text>
+</g>
+<g id="example">
+<rect x="736" y="468" width="776" height="412" rx="14" fill="#ffffff" stroke="#d3dfe7" stroke-width="1.7" />
+<text font-size="24" font-weight="700" x="766" y="514" text-anchor="start" fill="#132e46" >局部渲染误差</text>
+<text font-size="20" font-weight="400" x="1480" y="514" text-anchor="end" fill="#445f73" >越小越好  /  仅为示意</text>
+<rect x="762" y="542" width="724" height="55" rx="6" fill="#edf3f8" stroke="none" stroke-width="2" />
+<text font-size="22" font-weight="600" x="834" y="579" text-anchor="middle" fill="#132e46" >源图</text>
+<text font-size="22" font-weight="600" x="1007" y="579" text-anchor="middle" fill="#132e46" >原位 G₀</text>
+<text font-size="22" font-weight="600" x="1187" y="579" text-anchor="middle" fill="#132e46" >暂时移除</text>
+<text font-size="22" font-weight="600" x="1377" y="579" text-anchor="middle" fill="#132e46" >试移 G₁</text>
+<text font-size="23" font-weight="700" x="834" y="641" text-anchor="middle" fill="#275b87" >A</text>
+<text font-size="24" font-weight="500" x="1007" y="641" text-anchor="middle" fill="#ad451d" >0.15</text>
+<text font-size="24" font-weight="400" x="1187" y="641" text-anchor="middle" fill="#445f73" >0.10</text>
+<rect x="1315" y="609" width="124" height="43" rx="6" fill="#e5f6f0" stroke="none" stroke-width="2" />
+<text font-size="24" font-weight="700" x="1377" y="641" text-anchor="middle" fill="#017568" >0.05</text>
+<path d="M765 661H1483" stroke="#dfe7ed" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<text font-size="23" font-weight="700" x="834" y="706" text-anchor="middle" fill="#275b87" >B</text>
+<text font-size="24" font-weight="500" x="1007" y="706" text-anchor="middle" fill="#ad451d" >0.11</text>
+<text font-size="24" font-weight="400" x="1187" y="706" text-anchor="middle" fill="#445f73" >0.08</text>
+<rect x="1315" y="674" width="124" height="43" rx="6" fill="#e5f6f0" stroke="none" stroke-width="2" />
+<text font-size="24" font-weight="700" x="1377" y="706" text-anchor="middle" fill="#017568" >0.04</text>
+<path d="M765 726H1483" stroke="#dfe7ed" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<text font-size="23" font-weight="700" x="834" y="771" text-anchor="middle" fill="#275b87" >C</text>
+<text font-size="21" font-weight="400" x="1187" y="771" text-anchor="middle" fill="#445f73" >遮挡严重，跳过该视图</text>
+<path d="M765 791H1483" stroke="#dfe7ed" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"  />
+<text font-size="22" font-weight="600" x="1124" y="841" text-anchor="middle" fill="#017568" >A、B 都支持试移位置，且效果优于直接移除。</text>
+</g>
+<g id="decision">
+<rect x="48" y="912" width="890" height="112" rx="14" fill="#e5f6f0" stroke="#7cbaaa" stroke-width="1.8" />
+<text font-size="24" font-weight="700" x="76" y="955" text-anchor="start" fill="#017568" >接受移动</text>
+<text font-size="21" font-weight="400" x="76" y="995" text-anchor="start" fill="#132e46" >至少两幅源图中，试移误差均显著低于另外两种状态，且其他可靠视图无明显退化。</text>
+<rect x="967" y="912" width="545" height="112" rx="14" fill="#f2f5f8" stroke="#c5d3dc" stroke-width="1.8" />
+<text font-size="24" font-weight="700" x="992" y="955" text-anchor="start" fill="#132e46" >保留原位</text>
+<text font-size="21" font-weight="400" x="992" y="995" text-anchor="start" fill="#445f73" >观测不足、视图冲突或仅因遮挡而降低误差。</text>
+</g>
+</g>
+</svg>
